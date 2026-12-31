@@ -201,7 +201,11 @@ export function grantedEffects(text) {
   const out = new Set()
   for (const s of text.toLowerCase().split(/(?<=[.;!])\s+|\n+/)) {
     if (/\bnot\b|cannot|can't|\blose|\bloses|unless|ignore|negates? (the )?(target|creature)'?s?/.test(s)) continue
-    for (const [name, re] of GRANTED) if (re.test(s)) out.add(name)
+    for (const [name, re] of GRANTED) {
+      // a weapon that bypasses damage reduction does not grant any
+      if (name === 'Damage reduction' && /bypass|overcom/.test(s)) continue
+      if (re.test(s)) out.add(name)
+    }
   }
   return [...out]
 }

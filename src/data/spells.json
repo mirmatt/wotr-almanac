@@ -122,7 +122,7 @@
       }
     ],
     "descriptors": [],
-    "area": "All enemies within a 40-foot burst, centered on the caster",
+    "area": "All creatures within a 40-foot burst, centered on the caster",
     "areaKind": "Area 40 ft",
     "targetIcon": "target_center_personal_aoe_all",
     "duration": [
@@ -145,15 +145,16 @@
     "penaltyStats": [],
     "bonusTypes": [],
     "damageTypes": [
+      "Electricity",
       "Unholy"
     ],
-    "damageAmount": "1d6/CL",
+    "damageAmount": "1d6/CL + 1d6/CL",
     "healAmount": null,
     "healEffects": [],
     "tempHp": null,
     "summonAmount": null,
     "summoned": null,
-    "targetsAllies": false
+    "targetsAllies": true
   },
   {
     "id": "acid-arrow",
@@ -336,7 +337,9 @@
     ],
     "conditions": [],
     "modifiers": [],
-    "bonusStats": [],
+    "bonusStats": [
+      "Damage"
+    ],
     "penaltyStats": [],
     "bonusTypes": [],
     "damageTypes": [],
@@ -391,24 +394,16 @@
       "Reflex"
     ],
     "groups": [
-      "damage"
+      "damage",
+      "control"
     ],
-    "conditions": [],
-    "modifiers": [
-      {
-        "stat": "Reflex",
-        "type": "untyped",
-        "value": "+2",
-        "sign": 1
-      }
+    "conditions": [
+      "Trapped"
     ],
-    "bonusStats": [
-      "Reflex"
-    ],
+    "modifiers": [],
+    "bonusStats": [],
     "penaltyStats": [],
-    "bonusTypes": [
-      "Untyped"
-    ],
+    "bonusTypes": [],
     "damageTypes": [
       "Bludgeoning",
       "Acid"
@@ -593,9 +588,17 @@
     ],
     "conditions": [],
     "modifiers": [],
-    "bonusStats": [],
+    "bonusStats": [
+      "AC",
+      "Damage reduction",
+      "Concealment",
+      "Energy resistance"
+    ],
     "penaltyStats": [],
-    "bonusTypes": [],
+    "bonusTypes": [
+      "Deflection",
+      "Shield"
+    ],
     "damageTypes": [],
     "damageAmount": null,
     "healAmount": null,
@@ -743,9 +746,7 @@
     ],
     "conditions": [],
     "modifiers": [],
-    "bonusStats": [
-      "Damage reduction"
-    ],
+    "bonusStats": [],
     "penaltyStats": [],
     "bonusTypes": [],
     "damageTypes": [],
@@ -1311,7 +1312,6 @@
       "None"
     ],
     "groups": [
-      "debuff",
       "buff"
     ],
     "conditions": [],
@@ -1398,7 +1398,8 @@
     ],
     "mythic": [],
     "descriptors": [
-      "Evil"
+      "Evil",
+      "Summoning"
     ],
     "area": "Target point within close range",
     "areaKind": "Point",
@@ -2045,9 +2046,25 @@
     ],
     "conditions": [],
     "modifiers": [],
-    "bonusStats": [],
+    "bonusStats": [
+      "Attack",
+      "Damage",
+      "Ability checks",
+      "Skills",
+      "Saves",
+      "AC",
+      "Temp HP",
+      "Extra attack",
+      "Spell resistance",
+      "Immunity"
+    ],
     "penaltyStats": [],
-    "bonusTypes": [],
+    "bonusTypes": [
+      "Deflection",
+      "Luck",
+      "Morale",
+      "Resistance"
+    ],
     "damageTypes": [],
     "damageAmount": null,
     "healAmount": null,
@@ -2100,7 +2117,8 @@
     ],
     "mythic": [],
     "descriptors": [
-      "Curse"
+      "Curse",
+      "Polymorph"
     ],
     "area": "One creature within close range",
     "areaKind": "Single target",
@@ -2124,12 +2142,6 @@
     ],
     "modifiers": [
       {
-        "stat": "Saves",
-        "type": "untyped",
-        "value": "+4",
-        "sign": 1
-      },
-      {
         "stat": "Wisdom",
         "type": null,
         "value": null,
@@ -2142,17 +2154,12 @@
         "sign": -1
       }
     ],
-    "bonusStats": [
-      "Saves",
-      "Immunity"
-    ],
+    "bonusStats": [],
     "penaltyStats": [
       "Wisdom",
       "Charisma"
     ],
-    "bonusTypes": [
-      "Untyped"
-    ],
+    "bonusTypes": [],
     "damageTypes": [],
     "damageAmount": null,
     "healAmount": null,
@@ -3025,7 +3032,6 @@
       "None"
     ],
     "groups": [
-      "debuff",
       "buff"
     ],
     "conditions": [],
@@ -3477,9 +3483,13 @@
     ],
     "conditions": [],
     "modifiers": [],
-    "bonusStats": [],
+    "bonusStats": [
+      "Saves"
+    ],
     "penaltyStats": [],
-    "bonusTypes": [],
+    "bonusTypes": [
+      "Sacred"
+    ],
     "damageTypes": [],
     "damageAmount": null,
     "healAmount": null,
@@ -3615,12 +3625,9 @@
       "Reflex"
     ],
     "groups": [
-      "damage",
-      "control"
+      "damage"
     ],
-    "conditions": [
-      "Immobilized"
-    ],
+    "conditions": [],
     "modifiers": [],
     "bonusStats": [],
     "penaltyStats": [],
@@ -3939,9 +3946,7 @@
     "groups": [
       "buff"
     ],
-    "conditions": [
-      "Death"
-    ],
+    "conditions": [],
     "modifiers": [
       {
         "stat": "Saves",
@@ -4182,7 +4187,8 @@
     ],
     "bonusStats": [
       "CMD",
-      "Fast healing"
+      "Fast healing",
+      "Energy resistance"
     ],
     "penaltyStats": [],
     "bonusTypes": [
@@ -4192,9 +4198,7 @@
     "damageAmount": null,
     "healAmount": null,
     "healEffects": [
-      "Heal HP",
-      "Fast healing",
-      "Regeneration"
+      "Fast healing"
     ],
     "tempHp": null,
     "summonAmount": null,
@@ -4290,7 +4294,8 @@
     "conditions": [],
     "modifiers": [],
     "bonusStats": [
-      "Damage reduction"
+      "Damage reduction",
+      "Immunity"
     ],
     "penaltyStats": [],
     "bonusTypes": [],
@@ -4452,26 +4457,10 @@
     "groups": [
       "buff"
     ],
-    "conditions": [
-      "Blinded"
-    ],
-    "modifiers": [
-      {
-        "stat": "AC",
-        "type": "untyped",
-        "value": null,
-        "sign": 1
-      },
-      {
-        "stat": "Dexterity",
-        "type": "untyped",
-        "value": null,
-        "sign": 1
-      }
-    ],
+    "conditions": [],
+    "modifiers": [],
     "bonusStats": [
-      "AC",
-      "Dexterity",
+      "Attack",
       "Concealment"
     ],
     "penaltyStats": [],
@@ -4524,9 +4513,19 @@
     ],
     "conditions": [],
     "modifiers": [],
-    "bonusStats": [],
+    "bonusStats": [
+      "Attack",
+      "AC",
+      "Speed",
+      "Reflex",
+      "Extra attack"
+    ],
     "penaltyStats": [],
-    "bonusTypes": [],
+    "bonusTypes": [
+      "Dodge",
+      "Enhancement",
+      "Untyped"
+    ],
     "damageTypes": [],
     "damageAmount": null,
     "healAmount": null,
@@ -4938,7 +4937,7 @@
     "damageTypes": [
       "Untyped"
     ],
-    "damageAmount": "3d6/2 CL",
+    "damageAmount": "3d6 + 1d6/2 CL",
     "healAmount": null,
     "healEffects": [],
     "tempHp": null,
@@ -5104,30 +5103,20 @@
       "None"
     ],
     "groups": [
-      "buff"
+      "heal"
     ],
-    "conditions": [
-      "Cursed"
-    ],
-    "modifiers": [
-      {
-        "stat": "Caster level",
-        "type": "untyped",
-        "value": "+15",
-        "sign": 1
-      }
-    ],
-    "bonusStats": [
-      "Caster level"
-    ],
+    "conditions": [],
+    "modifiers": [],
+    "bonusStats": [],
     "penaltyStats": [],
-    "bonusTypes": [
-      "Untyped"
-    ],
+    "bonusTypes": [],
     "damageTypes": [],
     "damageAmount": null,
     "healAmount": null,
-    "healEffects": [],
+    "healEffects": [
+      "Remove enchantments",
+      "Remove curse"
+    ],
     "tempHp": null,
     "summonAmount": null,
     "summoned": null,
@@ -5182,9 +5171,7 @@
     "groups": [
       "heal"
     ],
-    "conditions": [
-      "Death"
-    ],
+    "conditions": [],
     "modifiers": [],
     "bonusStats": [],
     "penaltyStats": [],
@@ -5242,7 +5229,11 @@
     ],
     "conditions": [],
     "modifiers": [],
-    "bonusStats": [],
+    "bonusStats": [
+      "Attack",
+      "Ability checks",
+      "Skills"
+    ],
     "penaltyStats": [],
     "bonusTypes": [],
     "damageTypes": [],
@@ -6412,9 +6403,7 @@
       "Shaken"
     ],
     "modifiers": [],
-    "bonusStats": [
-      "Immunity"
-    ],
+    "bonusStats": [],
     "penaltyStats": [],
     "bonusTypes": [],
     "damageTypes": [],
@@ -6514,13 +6503,13 @@
     ],
     "mythic": [],
     "descriptors": [],
-    "area": "Personal",
-    "areaKind": "Self",
+    "area": "All enemies within a 5-foot burst, centered on a target point within close range",
+    "areaKind": "Area 5 ft",
     "targetIcon": "target_center_personal",
     "duration": [
       "10 minutes/level"
     ],
-    "save": "Reflex half",
+    "save": "Reflex partial",
     "spellResistance": "No",
     "castingTime": "Standard action",
     "summary": "You create a magical trap in the area that causes deadly. stalactites or stalagmites to \"bite' an intruder. The magical trap is triggered whenever an enemy creatures moves through the affected area.",
@@ -6529,19 +6518,22 @@
       "Reflex"
     ],
     "groups": [
-      "buff"
+      "damage",
+      "control"
     ],
     "conditions": [
-      "Prone",
       "Entangled",
-      "Grappled"
+      "Prone"
     ],
     "modifiers": [],
     "bonusStats": [],
     "penaltyStats": [],
     "bonusTypes": [],
-    "damageTypes": [],
-    "damageAmount": null,
+    "damageTypes": [
+      "Bludgeoning",
+      "Piercing"
+    ],
+    "damageAmount": "3d8",
     "healAmount": null,
     "healEffects": [],
     "tempHp": null,
@@ -6610,7 +6602,7 @@
     "damageTypes": [
       "Electricity"
     ],
-    "damageAmount": "1d6",
+    "damageAmount": "1d6/CL (max 20d6)",
     "healAmount": null,
     "healEffects": [],
     "tempHp": null,
@@ -6871,9 +6863,14 @@
     ],
     "conditions": [],
     "modifiers": [],
-    "bonusStats": [],
+    "bonusStats": [
+      "Skills",
+      "Concealment"
+    ],
     "penaltyStats": [],
-    "bonusTypes": [],
+    "bonusTypes": [
+      "Untyped"
+    ],
     "damageTypes": [],
     "damageAmount": null,
     "healAmount": null,
@@ -6950,8 +6947,8 @@
       }
     ],
     "descriptors": [],
-    "area": "Personal",
-    "areaKind": "Self",
+    "area": "One creature within close range",
+    "areaKind": "Single target",
     "targetIcon": "target_center_personal",
     "duration": [
       "1 round/level"
@@ -7116,8 +7113,8 @@
       }
     ],
     "descriptors": [],
-    "area": "Personal",
-    "areaKind": "Self",
+    "area": "All allies within a 30-foot burst, centered on the caster",
+    "areaKind": "Area 30 ft",
     "targetIcon": "target_center_personal",
     "duration": [
       "Varies"
@@ -7262,8 +7259,7 @@
       }
     ],
     "bonusStats": [
-      "Saves",
-      "Concealment"
+      "Saves"
     ],
     "penaltyStats": [],
     "bonusTypes": [
@@ -7339,7 +7335,7 @@
     "damageTypes": [
       "Untyped"
     ],
-    "damageAmount": null,
+    "damageAmount": "100",
     "healAmount": null,
     "healEffects": [],
     "tempHp": null,
@@ -7472,8 +7468,11 @@
     "bonusTypes": [],
     "damageTypes": [],
     "damageAmount": null,
-    "healAmount": null,
-    "healEffects": [],
+    "healAmount": "4d8 +1/CL (max +25)",
+    "healEffects": [
+      "Heal HP",
+      "Remove conditions"
+    ],
     "tempHp": null,
     "summonAmount": null,
     "summoned": null,
@@ -7514,15 +7513,7 @@
     "groups": [
       "damage"
     ],
-    "conditions": [
-      "Nauseated",
-      "Confused",
-      "Blinded",
-      "Sickened",
-      "Fatigued",
-      "Exhausted",
-      "Dazzled"
-    ],
+    "conditions": [],
     "modifiers": [],
     "bonusStats": [],
     "penaltyStats": [],
@@ -7669,7 +7660,7 @@
       "Will"
     ],
     "groups": [
-      "buff"
+      "control"
     ],
     "conditions": [
       "Asleep",
@@ -7753,9 +7744,7 @@
         "sign": -1
       }
     ],
-    "bonusStats": [
-      "Immunity"
-    ],
+    "bonusStats": [],
     "penaltyStats": [
       "Fortitude"
     ],
@@ -7961,8 +7950,8 @@
       "control"
     ],
     "conditions": [
-      "Prone",
-      "Helpless"
+      "Commanded",
+      "Prone"
     ],
     "modifiers": [],
     "bonusStats": [],
@@ -8062,8 +8051,8 @@
     ],
     "mythic": [],
     "descriptors": [],
-    "area": "One enemy creature within close range",
-    "areaKind": "Single target",
+    "area": "All enemies within a 30-foot burst, centered on a target creature within close range",
+    "areaKind": "Area 30 ft",
     "targetIcon": "target_center_creature",
     "duration": [
       "1 round/level"
@@ -8221,24 +8210,8 @@
     "conditions": [
       "Confused"
     ],
-    "modifiers": [
-      {
-        "stat": "Strength",
-        "type": null,
-        "value": null,
-        "sign": 1
-      },
-      {
-        "stat": "Attack",
-        "type": null,
-        "value": null,
-        "sign": 1
-      }
-    ],
-    "bonusStats": [
-      "Strength",
-      "Attack"
-    ],
+    "modifiers": [],
+    "bonusStats": [],
     "penaltyStats": [],
     "bonusTypes": [],
     "damageTypes": [],
@@ -8350,7 +8323,7 @@
       }
     ],
     "descriptors": [],
-    "area": "All creatures within a 10-foot burst, centered on a target creature within medium range",
+    "area": "All enemies within a 10-foot burst, centered on a target creature within medium range",
     "areaKind": "Area 10 ft",
     "targetIcon": "target_center_personal_aoe_all",
     "duration": [
@@ -8389,14 +8362,12 @@
     ],
     "damageTypes": [],
     "damageAmount": null,
-    "healAmount": "1",
-    "healEffects": [
-      "Heal HP"
-    ],
+    "healAmount": null,
+    "healEffects": [],
     "tempHp": null,
     "summonAmount": null,
     "summoned": null,
-    "targetsAllies": true
+    "targetsAllies": false
   },
   {
     "id": "consume-undead",
@@ -8897,24 +8868,16 @@
       "Reflex"
     ],
     "groups": [
-      "damage"
+      "damage",
+      "control"
     ],
-    "conditions": [],
-    "modifiers": [
-      {
-        "stat": "Reflex",
-        "type": "untyped",
-        "value": "+2",
-        "sign": 1
-      }
+    "conditions": [
+      "Trapped"
     ],
-    "bonusStats": [
-      "Reflex"
-    ],
+    "modifiers": [],
+    "bonusStats": [],
     "penaltyStats": [],
-    "bonusTypes": [
-      "Untyped"
-    ],
+    "bonusTypes": [],
     "damageTypes": [
       "Bludgeoning"
     ],
@@ -8966,7 +8929,8 @@
       }
     ],
     "descriptors": [
-      "Evil"
+      "Evil",
+      "Summoning"
     ],
     "area": "Target point within close range",
     "areaKind": "Point",
@@ -10213,9 +10177,7 @@
         "sign": -1
       }
     ],
-    "bonusStats": [
-      "Regeneration"
-    ],
+    "bonusStats": [],
     "penaltyStats": [
       "Constitution"
     ],
@@ -10223,9 +10185,7 @@
     "damageTypes": [],
     "damageAmount": null,
     "healAmount": null,
-    "healEffects": [
-      "Regeneration"
-    ],
+    "healEffects": [],
     "tempHp": null,
     "summonAmount": null,
     "summoned": null,
@@ -10471,10 +10431,7 @@
       }
     ],
     "mythic": [],
-    "descriptors": [
-      "Disease",
-      "Evil"
-    ],
+    "descriptors": [],
     "area": "One friendly creature within touch range",
     "areaKind": "Single target",
     "targetIcon": "target_center_friendly",
@@ -10625,7 +10582,9 @@
         "level": 2
       }
     ],
-    "descriptors": [],
+    "descriptors": [
+      "Polymorph"
+    ],
     "area": "Personal",
     "areaKind": "Self",
     "targetIcon": "target_center_personal",
@@ -10674,7 +10633,9 @@
         "level": 3
       }
     ],
-    "descriptors": [],
+    "descriptors": [
+      "Polymorph"
+    ],
     "area": "Personal",
     "areaKind": "Self",
     "targetIcon": "target_center_personal",
@@ -10723,7 +10684,9 @@
         "level": 4
       }
     ],
-    "descriptors": [],
+    "descriptors": [
+      "Polymorph"
+    ],
     "area": "Personal",
     "areaKind": "Self",
     "targetIcon": "target_center_personal",
@@ -10772,7 +10735,9 @@
         "level": 5
       }
     ],
-    "descriptors": [],
+    "descriptors": [
+      "Polymorph"
+    ],
     "area": "Personal",
     "areaKind": "Self",
     "targetIcon": "target_center_personal",
@@ -10839,10 +10804,7 @@
     "groups": [
       "buff"
     ],
-    "conditions": [
-      "Paralyzed",
-      "Death"
-    ],
+    "conditions": [],
     "modifiers": [],
     "bonusStats": [],
     "penaltyStats": [],
@@ -11298,9 +11260,11 @@
       "Will"
     ],
     "groups": [
-      "utility"
+      "control"
     ],
-    "conditions": [],
+    "conditions": [
+      "Banished"
+    ],
     "modifiers": [],
     "bonusStats": [],
     "penaltyStats": [],
@@ -12000,9 +11964,15 @@
       "None"
     ],
     "groups": [
-      "damage"
+      "damage",
+      "control",
+      "debuff"
     ],
-    "conditions": [],
+    "conditions": [
+      "Prone",
+      "Entangled",
+      "Ability damage"
+    ],
     "modifiers": [],
     "bonusStats": [],
     "penaltyStats": [],
@@ -12868,10 +12838,7 @@
       "buff",
       "heal"
     ],
-    "conditions": [
-      "Staggered",
-      "Sickened"
-    ],
+    "conditions": [],
     "modifiers": [
       {
         "stat": "Strength",
@@ -12897,7 +12864,8 @@
       "Skills",
       "Initiative",
       "Energy resistance",
-      "Fast healing"
+      "Fast healing",
+      "AC"
     ],
     "penaltyStats": [],
     "bonusTypes": [
@@ -12908,7 +12876,6 @@
     "damageAmount": null,
     "healAmount": null,
     "healEffects": [
-      "Heal HP",
       "Fast healing"
     ],
     "tempHp": null,
@@ -13116,7 +13083,9 @@
     ],
     "conditions": [],
     "modifiers": [],
-    "bonusStats": [],
+    "bonusStats": [
+      "Immunity"
+    ],
     "penaltyStats": [],
     "bonusTypes": [],
     "damageTypes": [],
@@ -13146,8 +13115,8 @@
       }
     ],
     "descriptors": [],
-    "area": "One friendly creature within close range",
-    "areaKind": "Single target",
+    "area": "All allies within a 30-foot burst, centered on the caster",
+    "areaKind": "Area 30 ft",
     "targetIcon": "target_center_friendly",
     "duration": [
       "1 round/5 levels"
@@ -13165,7 +13134,9 @@
     ],
     "conditions": [],
     "modifiers": [],
-    "bonusStats": [],
+    "bonusStats": [
+      "Immunity"
+    ],
     "penaltyStats": [],
     "bonusTypes": [],
     "damageTypes": [],
@@ -13446,18 +13417,9 @@
       "buff"
     ],
     "conditions": [],
-    "modifiers": [
-      {
-        "stat": "AC",
-        "type": null,
-        "value": "+1",
-        "sign": -1
-      }
-    ],
+    "modifiers": [],
     "bonusStats": [],
-    "penaltyStats": [
-      "AC"
-    ],
+    "penaltyStats": [],
     "bonusTypes": [],
     "damageTypes": [],
     "damageAmount": null,
@@ -13540,7 +13502,7 @@
       "Electricity",
       "Fire"
     ],
-    "damageAmount": "2d6",
+    "damageAmount": "2d6 + 2d6 + 2d6 + 2d6",
     "healAmount": null,
     "healEffects": [],
     "tempHp": null,
@@ -14031,9 +13993,7 @@
       "Negative levels"
     ],
     "modifiers": [],
-    "bonusStats": [
-      "Temp HP"
-    ],
+    "bonusStats": [],
     "penaltyStats": [],
     "bonusTypes": [],
     "damageTypes": [],
@@ -14100,9 +14060,7 @@
       "Negative levels"
     ],
     "modifiers": [],
-    "bonusStats": [
-      "Temp HP"
-    ],
+    "bonusStats": [],
     "penaltyStats": [],
     "bonusTypes": [],
     "damageTypes": [],
@@ -14676,7 +14634,7 @@
     "damageTypes": [
       "Untyped"
     ],
-    "damageAmount": "1d6/CL",
+    "damageAmount": "1d6/CL + 2d6",
     "healAmount": null,
     "healEffects": [],
     "tempHp": null,
@@ -14797,9 +14755,11 @@
       "None"
     ],
     "groups": [
-      "buff"
+      "debuff"
     ],
-    "conditions": [],
+    "conditions": [
+      "Negative levels"
+    ],
     "modifiers": [],
     "bonusStats": [],
     "penaltyStats": [],
@@ -15211,7 +15171,7 @@
     "damageTypes": [
       "Untyped"
     ],
-    "damageAmount": "1d6/CL",
+    "damageAmount": "1d6/CL + 2d6",
     "healAmount": null,
     "healEffects": [],
     "tempHp": null,
@@ -15275,9 +15235,7 @@
     "groups": [
       "buff"
     ],
-    "conditions": [
-      "Difficult terrain"
-    ],
+    "conditions": [],
     "modifiers": [],
     "bonusStats": [],
     "penaltyStats": [],
@@ -15343,9 +15301,7 @@
     "groups": [
       "buff"
     ],
-    "conditions": [
-      "Difficult terrain"
-    ],
+    "conditions": [],
     "modifiers": [],
     "bonusStats": [],
     "penaltyStats": [],
@@ -15482,18 +15438,13 @@
     ],
     "conditions": [],
     "modifiers": [],
-    "bonusStats": [
-      "Temp HP",
-      "Spell resistance"
-    ],
+    "bonusStats": [],
     "penaltyStats": [],
     "bonusTypes": [],
     "damageTypes": [],
     "damageAmount": null,
     "healAmount": null,
-    "healEffects": [
-      "Heal HP"
-    ],
+    "healEffects": [],
     "tempHp": null,
     "summonAmount": null,
     "summoned": null,
@@ -15542,10 +15493,7 @@
     ],
     "conditions": [],
     "modifiers": [],
-    "bonusStats": [
-      "Temp HP",
-      "Spell resistance"
-    ],
+    "bonusStats": [],
     "penaltyStats": [],
     "bonusTypes": [],
     "damageTypes": [],
@@ -15620,7 +15568,8 @@
     "bonusStats": [
       "Dexterity",
       "Spell DC",
-      "Immunity"
+      "Immunity",
+      "Energy resistance"
     ],
     "penaltyStats": [],
     "bonusTypes": [
@@ -15823,7 +15772,7 @@
     "descriptors": [
       "Fire"
     ],
-    "area": "All creatures along a 50-foot line",
+    "area": "All enemies along a 50-foot line",
     "areaKind": "Line 50 ft",
     "targetIcon": "target_line_all",
     "duration": [
@@ -15854,7 +15803,7 @@
     "tempHp": null,
     "summonAmount": null,
     "summoned": null,
-    "targetsAllies": true
+    "targetsAllies": false
   },
   {
     "id": "fire-storm",
@@ -16054,7 +16003,9 @@
     ],
     "conditions": [],
     "modifiers": [],
-    "bonusStats": [],
+    "bonusStats": [
+      "Energy resistance"
+    ],
     "penaltyStats": [],
     "bonusTypes": [],
     "damageTypes": [],
@@ -16171,7 +16122,7 @@
     "damageTypes": [
       "Bludgeoning"
     ],
-    "damageAmount": "1d6/2 CL",
+    "damageAmount": "1d6 + 1d6/2 CL",
     "healAmount": null,
     "healEffects": [],
     "tempHp": null,
@@ -16242,7 +16193,8 @@
     "penaltyStats": [],
     "bonusTypes": [],
     "damageTypes": [
-      "Fire"
+      "Fire",
+      "Holy"
     ],
     "damageAmount": "1d6/CL (max 15d6)",
     "healAmount": null,
@@ -16290,7 +16242,7 @@
     "conditions": [],
     "modifiers": [],
     "bonusStats": [
-      "Extra attack"
+      "Damage"
     ],
     "penaltyStats": [],
     "bonusTypes": [],
@@ -16495,8 +16447,7 @@
       "damage"
     ],
     "conditions": [
-      "Cursed",
-      "Death"
+      "Cursed"
     ],
     "modifiers": [],
     "bonusStats": [],
@@ -16507,9 +16458,7 @@
     ],
     "damageAmount": "2d6",
     "healAmount": null,
-    "healEffects": [
-      "Resurrection"
-    ],
+    "healEffects": [],
     "tempHp": null,
     "summonAmount": null,
     "summoned": null,
@@ -16575,7 +16524,7 @@
     "damageTypes": [
       "Force"
     ],
-    "damageAmount": "1d4/CL",
+    "damageAmount": "1d4/CL (max 10d4)",
     "healAmount": null,
     "healEffects": [],
     "tempHp": null,
@@ -16695,9 +16644,7 @@
     "groups": [
       "buff"
     ],
-    "conditions": [
-      "Flat-footed"
-    ],
+    "conditions": [],
     "modifiers": [
       {
         "stat": "AC",
@@ -16766,9 +16713,17 @@
     ],
     "conditions": [],
     "modifiers": [],
-    "bonusStats": [],
+    "bonusStats": [
+      "AC",
+      "Damage reduction",
+      "Concealment",
+      "Energy resistance"
+    ],
     "penaltyStats": [],
-    "bonusTypes": [],
+    "bonusTypes": [
+      "Deflection",
+      "Shield"
+    ],
     "damageTypes": [],
     "damageAmount": null,
     "healAmount": null,
@@ -17044,7 +16999,7 @@
     "descriptors": [
       "Cold"
     ],
-    "area": "One friendly creature within close range",
+    "area": "One enemy creature within medium range",
     "areaKind": "Single target",
     "targetIcon": "target_center_friendly",
     "duration": [
@@ -17059,7 +17014,8 @@
       "Reflex"
     ],
     "groups": [
-      "buff"
+      "damage",
+      "control"
     ],
     "conditions": [
       "Paralyzed",
@@ -17069,8 +17025,11 @@
     "bonusStats": [],
     "penaltyStats": [],
     "bonusTypes": [],
-    "damageTypes": [],
-    "damageAmount": null,
+    "damageTypes": [
+      "Cold",
+      "Holy"
+    ],
+    "damageAmount": "2d6 + 2d6",
     "healAmount": null,
     "healEffects": [],
     "tempHp": null,
@@ -17175,6 +17134,8 @@
     ],
     "mythic": [],
     "descriptors": [
+      "Fear",
+      "Mind-Affecting",
       "Polymorph"
     ],
     "area": "Personal",
@@ -17195,8 +17156,8 @@
       "buff"
     ],
     "conditions": [
-      "Frightened",
-      "Shaken"
+      "Shaken",
+      "Frightened"
     ],
     "modifiers": [
       {
@@ -17222,7 +17183,8 @@
       "Strength",
       "Constitution",
       "AC",
-      "Spell resistance"
+      "Spell resistance",
+      "Damage reduction"
     ],
     "penaltyStats": [],
     "bonusTypes": [
@@ -17401,7 +17363,9 @@
         "level": 8
       }
     ],
-    "descriptors": [],
+    "descriptors": [
+      "Cure"
+    ],
     "area": "All allies within a 20-foot burst, centered on the caster",
     "areaKind": "Area 20 ft",
     "targetIcon": "target_center_personal_aoe_friendly",
@@ -17417,7 +17381,7 @@
       "None"
     ],
     "groups": [
-      "buff"
+      "heal"
     ],
     "conditions": [],
     "modifiers": [],
@@ -17426,8 +17390,11 @@
     "bonusTypes": [],
     "damageTypes": [],
     "damageAmount": null,
-    "healAmount": null,
-    "healEffects": [],
+    "healAmount": "5d8 +1/CL (max +25)",
+    "healEffects": [
+      "Heal HP",
+      "Resurrection"
+    ],
     "tempHp": null,
     "summonAmount": null,
     "summoned": null,
@@ -17503,10 +17470,7 @@
     "groups": [
       "buff"
     ],
-    "conditions": [
-      "Paralyzed",
-      "Difficult terrain"
-    ],
+    "conditions": [],
     "modifiers": [
       {
         "stat": "Saves",
@@ -17587,9 +17551,7 @@
       "Sickened"
     ],
     "modifiers": [],
-    "bonusStats": [
-      "Immunity"
-    ],
+    "bonusStats": [],
     "penaltyStats": [],
     "bonusTypes": [],
     "damageTypes": [],
@@ -18147,8 +18109,8 @@
       "Mind-Affecting",
       "Sight"
     ],
-    "area": "Target point within medium range",
-    "areaKind": "Point",
+    "area": "All creatures within a 20-foot burst, centered on a target point within medium range",
+    "areaKind": "Area 20 ft",
     "targetIcon": "target_center_point_aoe_all",
     "duration": [
       "1 round/level"
@@ -18506,28 +18468,18 @@
     "groups": [
       "heal"
     ],
-    "conditions": [
-      "Stunned",
-      "Dazed",
-      "Nauseated",
-      "Confused",
-      "Blinded",
-      "Sickened",
-      "Fatigued",
-      "Exhausted",
-      "Dazzled",
-      "Ability damage"
-    ],
+    "conditions": [],
     "modifiers": [],
     "bonusStats": [],
     "penaltyStats": [],
     "bonusTypes": [],
     "damageTypes": [],
     "damageAmount": null,
-    "healAmount": "10/CL",
+    "healAmount": "10/CL (max 150)",
     "healEffects": [
       "Heal HP",
-      "Restore abilities"
+      "Restore abilities",
+      "Remove conditions"
     ],
     "tempHp": null,
     "summonAmount": null,
@@ -18575,28 +18527,18 @@
     "groups": [
       "heal"
     ],
-    "conditions": [
-      "Stunned",
-      "Dazed",
-      "Nauseated",
-      "Confused",
-      "Blinded",
-      "Sickened",
-      "Fatigued",
-      "Exhausted",
-      "Dazzled",
-      "Ability damage"
-    ],
+    "conditions": [],
     "modifiers": [],
     "bonusStats": [],
     "penaltyStats": [],
     "bonusTypes": [],
     "damageTypes": [],
     "damageAmount": null,
-    "healAmount": "10/CL",
+    "healAmount": "10/CL (max 250)",
     "healEffects": [
       "Heal HP",
-      "Restore abilities"
+      "Restore abilities",
+      "Remove conditions"
     ],
     "tempHp": null,
     "summonAmount": null,
@@ -18676,7 +18618,8 @@
     "penaltyStats": [],
     "bonusTypes": [],
     "damageTypes": [
-      "Fire"
+      "Fire",
+      "Unholy"
     ],
     "damageAmount": "1d6/CL (max 15d6)",
     "healAmount": null,
@@ -18710,13 +18653,13 @@
     "duration": [
       "Instantaneous"
     ],
-    "save": "Fortitude partial",
+    "save": null,
     "spellResistance": "No",
     "castingTime": "Standard action",
     "summary": "This spell affects all companions. It removes fatigue, exhaustion, all negative levels, restores all abilities and spell slots up to level 7. This spell doesn't affect Azata's Mythic Spellbook.",
     "description": "",
     "saves": [
-      "Fortitude"
+      "None"
     ],
     "groups": [
       "heal"
@@ -18730,9 +18673,9 @@
     "damageAmount": null,
     "healAmount": null,
     "healEffects": [
-      "Heal HP",
       "Remove fatigue",
-      "Restore abilities"
+      "Restore abilities",
+      "Restore spell slots"
     ],
     "tempHp": null,
     "summonAmount": null,
@@ -19062,6 +19005,7 @@
     ],
     "mythic": [],
     "descriptors": [
+      "Compulsion",
       "Mind-Affecting"
     ],
     "area": "One enemy creature within close range",
@@ -19083,8 +19027,7 @@
     ],
     "conditions": [
       "Dazed",
-      "Prone",
-      "Helpless"
+      "Prone"
     ],
     "modifiers": [],
     "bonusStats": [],
@@ -19369,6 +19312,7 @@
     ],
     "mythic": [],
     "descriptors": [
+      "Compulsion",
       "Mind-Affecting"
     ],
     "area": "One enemy creature within medium range",
@@ -19761,9 +19705,14 @@
     ],
     "conditions": [],
     "modifiers": [],
-    "bonusStats": [],
+    "bonusStats": [
+      "Attack",
+      "Damage"
+    ],
     "penaltyStats": [],
-    "bonusTypes": [],
+    "bonusTypes": [
+      "Enhancement"
+    ],
     "damageTypes": [],
     "damageAmount": null,
     "healAmount": null,
@@ -19876,7 +19825,7 @@
       "Good",
       "Sonic"
     ],
-    "area": "All enemies within a 40-foot burst, centered on the caster",
+    "area": "All creatures within a 40-foot burst, centered on the caster",
     "areaKind": "Area 40 ft",
     "targetIcon": "target_center_personal_aoe_enemy",
     "duration": [
@@ -19908,7 +19857,7 @@
     "tempHp": null,
     "summonAmount": null,
     "summoned": null,
-    "targetsAllies": false
+    "targetsAllies": true
   },
   {
     "id": "horrid-wilting",
@@ -20014,24 +19963,16 @@
       "Reflex"
     ],
     "groups": [
-      "damage"
+      "damage",
+      "control"
     ],
-    "conditions": [],
-    "modifiers": [
-      {
-        "stat": "Reflex",
-        "type": "untyped",
-        "value": "+2",
-        "sign": 1
-      }
+    "conditions": [
+      "Trapped"
     ],
-    "bonusStats": [
-      "Reflex"
-    ],
+    "modifiers": [],
+    "bonusStats": [],
     "penaltyStats": [],
-    "bonusTypes": [
-      "Untyped"
-    ],
+    "bonusTypes": [],
     "damageTypes": [
       "Bludgeoning"
     ],
@@ -20097,7 +20038,9 @@
     ],
     "conditions": [],
     "modifiers": [],
-    "bonusStats": [],
+    "bonusStats": [
+      "Damage"
+    ],
     "penaltyStats": [],
     "bonusTypes": [],
     "damageTypes": [],
@@ -20214,7 +20157,8 @@
     ],
     "mythic": [],
     "descriptors": [
-      "Cold"
+      "Cold",
+      "Polymorph"
     ],
     "area": "Personal",
     "areaKind": "Self",
@@ -20338,7 +20282,7 @@
       "Bludgeoning",
       "Cold"
     ],
-    "damageAmount": "3d6",
+    "damageAmount": "3d6 + 2d6",
     "healAmount": null,
     "healEffects": [],
     "tempHp": null,
@@ -20600,8 +20544,8 @@
     "descriptors": [
       "Mind-Affecting"
     ],
-    "area": "Personal",
-    "areaKind": "Self",
+    "area": "All enemies within a 30-foot burst, centered on the caster",
+    "areaKind": "Area 30 ft",
     "targetIcon": "target_center_personal",
     "duration": [
       "1 round/level"
@@ -20615,7 +20559,7 @@
       "Will"
     ],
     "groups": [
-      "buff"
+      "control"
     ],
     "conditions": [
       "Confused"
@@ -20732,7 +20676,7 @@
     ],
     "mythic": [],
     "descriptors": [],
-    "area": "All creatures within a 30-foot burst, centered on a target point within close range",
+    "area": "All enemies within a 30-foot burst, centered on a target point within close range",
     "areaKind": "Area 30 ft",
     "targetIcon": "target_center_point_aoe_all",
     "duration": [
@@ -20763,7 +20707,7 @@
     "tempHp": null,
     "summonAmount": null,
     "summoned": null,
-    "targetsAllies": true
+    "targetsAllies": false
   },
   {
     "id": "inflict-light-wounds",
@@ -20876,7 +20820,7 @@
     ],
     "mythic": [],
     "descriptors": [],
-    "area": "All creatures within a 30-foot burst, centered on a target point within close range",
+    "area": "All enemies within a 30-foot burst, centered on a target point within close range",
     "areaKind": "Area 30 ft",
     "targetIcon": "target_center_point_aoe_all",
     "duration": [
@@ -20907,7 +20851,7 @@
     "tempHp": null,
     "summonAmount": null,
     "summoned": null,
-    "targetsAllies": true
+    "targetsAllies": false
   },
   {
     "id": "inflict-moderate-wounds",
@@ -21016,7 +20960,7 @@
     ],
     "mythic": [],
     "descriptors": [],
-    "area": "All creatures within a 30-foot burst, centered on a target point within close range",
+    "area": "All enemies within a 30-foot burst, centered on a target point within close range",
     "areaKind": "Area 30 ft",
     "targetIcon": "target_center_point_aoe_all",
     "duration": [
@@ -21047,7 +20991,7 @@
     "tempHp": null,
     "summonAmount": null,
     "summoned": null,
-    "targetsAllies": true
+    "targetsAllies": false
   },
   {
     "id": "inflict-serious-wounds",
@@ -21125,7 +21069,7 @@
     "id": "inflict-serious-wounds-mass",
     "name": "Inflict Serious Wounds, Mass",
     "disabled": false,
-    "url": "https://pathfinderwrathoftherighteous.wiki.fextralife.com/Inflict_Serious_Wounds,_Mass",
+    "url": "https://pathfinderkingmaker.fandom.com/wiki/Inflict_Serious_Wounds%2C_Mass",
     "school": "Necromancy",
     "level": 7,
     "type": [
@@ -21148,17 +21092,17 @@
     ],
     "mythic": [],
     "descriptors": [],
-    "area": "All creatures within a 30-foot burst, centered on a target point within close range",
+    "area": "All enemies within a 30-foot burst, centered on a target point within close range",
     "areaKind": "Area 30 ft",
     "targetIcon": "target_center_point_aoe_all",
     "duration": [
       "Instantaneous"
     ],
     "save": "Will half (if used to damage)",
-    "spellResistance": "No",
+    "spellResistance": "Yes",
     "castingTime": "Standard action",
-    "summary": "This spell evaporates moisture from the body of each subject living creature, causing flesh to wither and crack and crumble to dust.",
-    "description": "This spell evaporates moisture from the body of each subject living creature, causing flesh to wither and crack and crumble to dust. This deals 1d6 points of damage per caster level (maximum 20d6). This spell is especially devastating to water elementals and plant creatures, which instead take 1d8 points damage per caster level (maximum 20d8).\nInflict Serious Wounds, Mass Necromancy Negative energy spreads out in all directions from the point of origin, dealing 3d8 points of damage +1 point per caster level (maximum +35) to nearby living enemies.\nLike other inflict spells, it cures undead in its area rather than damaging them. A cleric capable of spontaneously casting inflict spells can also spontaneously cast mass inflict spells.",
+    "summary": "Negative energy spreads out in all directions from the point of origin, dealing 3d8 points of damage + 1 point per caster level (maximum +35) to nearby living enemies.\nLike other inflict spells, it cures undead in its area rather than damaging them. A cleric capable of spontaneously casting inflict spells can also spontaneously cast mass inflict spells.",
+    "description": "",
     "saves": [
       "Will"
     ],
@@ -21173,13 +21117,13 @@
     "damageTypes": [
       "Negative energy"
     ],
-    "damageAmount": "1d6/CL (max 20d6)",
+    "damageAmount": "3d8 +1/CL (max +35)",
     "healAmount": null,
     "healEffects": [],
     "tempHp": null,
     "summonAmount": null,
     "summoned": null,
-    "targetsAllies": true
+    "targetsAllies": false
   },
   {
     "id": "insanity",
@@ -21309,9 +21253,7 @@
       "heal",
       "buff"
     ],
-    "conditions": [
-      "Death"
-    ],
+    "conditions": [],
     "modifiers": [
       {
         "stat": "Attack",
@@ -21772,7 +21714,8 @@
     "bonusStats": [
       "Strength",
       "Damage reduction",
-      "Immunity"
+      "Immunity",
+      "Energy resistance"
     ],
     "penaltyStats": [
       "Dexterity",
@@ -21893,42 +21836,10 @@
       "damage"
     ],
     "conditions": [],
-    "modifiers": [
-      {
-        "stat": "Fortitude",
-        "type": "untyped",
-        "value": "+1",
-        "sign": 1
-      },
-      {
-        "stat": "Wisdom",
-        "type": "untyped",
-        "value": "+1",
-        "sign": 1
-      },
-      {
-        "stat": "Caster level",
-        "type": "untyped",
-        "value": "+1",
-        "sign": 1
-      },
-      {
-        "stat": "Spell DC",
-        "type": "untyped",
-        "value": "+1",
-        "sign": 1
-      }
-    ],
-    "bonusStats": [
-      "Fortitude",
-      "Wisdom",
-      "Caster level",
-      "Spell DC"
-    ],
+    "modifiers": [],
+    "bonusStats": [],
     "penaltyStats": [],
-    "bonusTypes": [
-      "Untyped"
-    ],
+    "bonusTypes": [],
     "damageTypes": [
       "Electricity"
     ],
@@ -21958,8 +21869,8 @@
       }
     ],
     "descriptors": [],
-    "area": "Personal",
-    "areaKind": "Self",
+    "area": "All allies within a 60-foot burst, centered on the caster",
+    "areaKind": "Area 60 ft",
     "targetIcon": "target_center_personal",
     "duration": [
       "1 round/2 levels"
@@ -21984,7 +21895,7 @@
     "damageAmount": null,
     "healAmount": null,
     "healEffects": [
-      "Heal HP"
+      "Restore spell slots"
     ],
     "tempHp": null,
     "summonAmount": null,
@@ -22058,18 +21969,9 @@
       "heal"
     ],
     "conditions": [],
-    "modifiers": [
-      {
-        "stat": "Charisma",
-        "type": null,
-        "value": null,
-        "sign": -1
-      }
-    ],
+    "modifiers": [],
     "bonusStats": [],
-    "penaltyStats": [
-      "Charisma"
-    ],
+    "penaltyStats": [],
     "bonusTypes": [],
     "damageTypes": [],
     "damageAmount": null,
@@ -22196,7 +22098,7 @@
     "conditions": [],
     "modifiers": [],
     "bonusStats": [
-      "Size"
+      "Damage"
     ],
     "penaltyStats": [],
     "bonusTypes": [],
@@ -22473,9 +22375,14 @@
     ],
     "conditions": [],
     "modifiers": [],
-    "bonusStats": [],
+    "bonusStats": [
+      "Attack",
+      "Damage"
+    ],
     "penaltyStats": [],
-    "bonusTypes": [],
+    "bonusTypes": [
+      "Enhancement"
+    ],
     "damageTypes": [],
     "damageAmount": null,
     "healAmount": null,
@@ -23226,9 +23133,7 @@
     ],
     "conditions": [],
     "modifiers": [],
-    "bonusStats": [
-      "Concealment"
-    ],
+    "bonusStats": [],
     "penaltyStats": [],
     "bonusTypes": [],
     "damageTypes": [
@@ -23619,7 +23524,7 @@
       "Bludgeoning",
       "Fire"
     ],
-    "damageAmount": "8d6",
+    "damageAmount": "8d6 + 24d6",
     "healAmount": null,
     "healEffects": [],
     "tempHp": null,
@@ -23977,14 +23882,9 @@
     "groups": [
       "buff"
     ],
-    "conditions": [
-      "Blinded"
-    ],
+    "conditions": [],
     "modifiers": [],
-    "bonusStats": [
-      "Concealment",
-      "Invisibility"
-    ],
+    "bonusStats": [],
     "penaltyStats": [],
     "bonusTypes": [],
     "damageTypes": [],
@@ -24061,7 +23961,7 @@
     "damageTypes": [
       "Fire"
     ],
-    "damageAmount": "2d7",
+    "damageAmount": "2d6",
     "healAmount": null,
     "healEffects": [],
     "tempHp": null,
@@ -24161,7 +24061,9 @@
     ],
     "conditions": [],
     "modifiers": [],
-    "bonusStats": [],
+    "bonusStats": [
+      "Damage"
+    ],
     "penaltyStats": [],
     "bonusTypes": [],
     "damageTypes": [],
@@ -24327,13 +24229,13 @@
     "duration": [
       "Instantaneous"
     ],
-    "save": null,
+    "save": "Will half (if used to damage)",
     "spellResistance": "No",
     "castingTime": "Standard action",
     "summary": "This spell acts as harm spell, but affects all creatures in 30 feet radius. Additionally, all affected undead creatures gain +2 bonus to attack rolls, damage rolls, Will saving throws and twice the caster level temporary hit points.\nHarm: Harm charges a subject with negative energy that deals 10 points of damage per caster level (to a maximum of 150 points at 15th level). If the creature successfully saves, harm deals half this amount.\nIf used on an undead creature, harm acts like heal.",
     "description": "",
     "saves": [
-      "None"
+      "Will"
     ],
     "groups": [
       "damage"
@@ -24460,9 +24362,7 @@
     "groups": [
       "heal"
     ],
-    "conditions": [
-      "Ability damage"
-    ],
+    "conditions": [],
     "modifiers": [],
     "bonusStats": [],
     "penaltyStats": [],
@@ -24470,7 +24370,9 @@
     "damageTypes": [],
     "damageAmount": null,
     "healAmount": null,
-    "healEffects": [],
+    "healEffects": [
+      "Remove poison"
+    ],
     "tempHp": null,
     "summonAmount": null,
     "summoned": null,
@@ -24722,7 +24624,8 @@
       "None"
     ],
     "groups": [
-      "heal"
+      "heal",
+      "buff"
     ],
     "conditions": [],
     "modifiers": [],
@@ -24827,7 +24730,7 @@
     "descriptors": [
       "Law"
     ],
-    "area": "All enemies within a 20-foot burst, centered on a target creature within medium range",
+    "area": "All creatures within a 20-foot burst, centered on a target creature within medium range",
     "areaKind": "Area 20 ft",
     "targetIcon": "target_center_creature_aoe_enemy",
     "duration": [
@@ -24861,7 +24764,7 @@
     "tempHp": null,
     "summonAmount": null,
     "summoned": null,
-    "targetsAllies": false
+    "targetsAllies": true
   },
   {
     "id": "overwhelming-grief",
@@ -25303,9 +25206,7 @@
     "damageTypes": [],
     "damageAmount": null,
     "healAmount": null,
-    "healEffects": [
-      "Remove poison"
-    ],
+    "healEffects": [],
     "tempHp": null,
     "summonAmount": null,
     "summoned": null,
@@ -25491,23 +25392,13 @@
         "type": null,
         "value": null,
         "sign": -1
-      },
-      {
-        "stat": "Saves",
-        "type": "untyped",
-        "value": "+4",
-        "sign": 1
       }
     ],
-    "bonusStats": [
-      "Saves"
-    ],
+    "bonusStats": [],
     "penaltyStats": [
       "Wisdom"
     ],
-    "bonusTypes": [
-      "Untyped"
-    ],
+    "bonusTypes": [],
     "damageTypes": [
       "Untyped"
     ],
@@ -26865,6 +26756,7 @@
       "Will"
     ],
     "groups": [
+      "damage",
       "control"
     ],
     "conditions": [
@@ -26874,12 +26766,14 @@
     "bonusStats": [],
     "penaltyStats": [],
     "bonusTypes": [],
-    "damageTypes": [],
-    "damageAmount": null,
-    "healAmount": null,
-    "healEffects": [
-      "Heal HP"
+    "damageTypes": [
+      "Fire",
+      "Acid",
+      "Electricity"
     ],
+    "damageAmount": "20 / 40 / 80",
+    "healAmount": null,
+    "healEffects": [],
     "tempHp": null,
     "summonAmount": null,
     "summoned": null,
@@ -27920,7 +27814,7 @@
       "None"
     ],
     "groups": [
-      "buff"
+      "heal"
     ],
     "conditions": [],
     "modifiers": [],
@@ -27929,8 +27823,11 @@
     "bonusTypes": [],
     "damageTypes": [],
     "damageAmount": null,
-    "healAmount": null,
-    "healEffects": [],
+    "healAmount": "1d8/CL",
+    "healEffects": [
+      "Heal HP",
+      "Remove conditions"
+    ],
     "tempHp": null,
     "summonAmount": null,
     "summoned": null,
@@ -28055,9 +27952,7 @@
     "groups": [
       "buff"
     ],
-    "conditions": [
-      "Fatigued"
-    ],
+    "conditions": [],
     "modifiers": [
       {
         "stat": "Strength",
@@ -28226,8 +28121,8 @@
       }
     ],
     "descriptors": [],
-    "area": "Target point within medium range",
-    "areaKind": "Point",
+    "area": "All allies within a 10-foot burst, centered on a target point within medium range",
+    "areaKind": "Area 10 ft",
     "targetIcon": "target_center_point_aoe_friendly",
     "duration": [
       "1 round/level"
@@ -28245,7 +28140,9 @@
     ],
     "conditions": [],
     "modifiers": [],
-    "bonusStats": [],
+    "bonusStats": [
+      "Immunity"
+    ],
     "penaltyStats": [],
     "bonusTypes": [],
     "damageTypes": [],
@@ -28775,27 +28672,14 @@
       "Reflex"
     ],
     "groups": [
-      "damage"
+      "heal"
     ],
     "conditions": [],
-    "modifiers": [
-      {
-        "stat": "Reflex",
-        "type": "untyped",
-        "value": "+2",
-        "sign": 1
-      }
-    ],
-    "bonusStats": [
-      "Reflex"
-    ],
+    "modifiers": [],
+    "bonusStats": [],
     "penaltyStats": [],
-    "bonusTypes": [
-      "Untyped"
-    ],
-    "damageTypes": [
-      "Untyped"
-    ],
+    "bonusTypes": [],
+    "damageTypes": [],
     "damageAmount": null,
     "healAmount": "3d6",
     "healEffects": [
@@ -28859,7 +28743,6 @@
       "None"
     ],
     "groups": [
-      "debuff",
       "buff"
     ],
     "conditions": [],
@@ -28956,7 +28839,6 @@
       "None"
     ],
     "groups": [
-      "debuff",
       "buff"
     ],
     "conditions": [],
@@ -29100,9 +28982,19 @@
       "Slowed"
     ],
     "modifiers": [],
-    "bonusStats": [],
+    "bonusStats": [
+      "Attack",
+      "AC",
+      "Speed",
+      "Reflex",
+      "Extra attack"
+    ],
     "penaltyStats": [],
-    "bonusTypes": [],
+    "bonusTypes": [
+      "Dodge",
+      "Enhancement",
+      "Untyped"
+    ],
     "damageTypes": [],
     "damageAmount": null,
     "healAmount": null,
@@ -29268,9 +29160,7 @@
     "groups": [
       "heal"
     ],
-    "conditions": [
-      "Cursed"
-    ],
+    "conditions": [],
     "modifiers": [],
     "bonusStats": [],
     "penaltyStats": [],
@@ -29367,7 +29257,6 @@
     "damageAmount": null,
     "healAmount": null,
     "healEffects": [
-      "Heal HP",
       "Remove disease"
     ],
     "tempHp": null,
@@ -29443,7 +29332,9 @@
     "damageTypes": [],
     "damageAmount": null,
     "healAmount": null,
-    "healEffects": [],
+    "healEffects": [
+      "Remove fear"
+    ],
     "tempHp": null,
     "summonAmount": null,
     "summoned": null,
@@ -29576,9 +29467,7 @@
     "groups": [
       "buff"
     ],
-    "conditions": [
-      "Sickened"
-    ],
+    "conditions": [],
     "modifiers": [
       {
         "stat": "Saves",
@@ -29743,8 +29632,7 @@
       "damage"
     ],
     "conditions": [
-      "Cursed",
-      "Death"
+      "Cursed"
     ],
     "modifiers": [],
     "bonusStats": [],
@@ -29755,9 +29643,7 @@
     ],
     "damageAmount": "1d6",
     "healAmount": null,
-    "healEffects": [
-      "Resurrection"
-    ],
+    "healEffects": [],
     "tempHp": null,
     "summonAmount": null,
     "summoned": null,
@@ -30072,7 +29958,7 @@
     "id": "resonating-word",
     "name": "Resonating Word",
     "disabled": false,
-    "url": "https://pathfinderwrathoftherighteous.wiki.fextralife.com/Resonating_Word",
+    "url": "https://pathfinderkingmaker.fandom.com/wiki/Resonating_Word",
     "school": "Transmutation",
     "level": 5,
     "type": [
@@ -30113,21 +29999,27 @@
     "save": "Fortitude partial",
     "spellResistance": "Yes",
     "castingTime": "Standard action",
-    "summary": "You speak a terrible word of power, setting up potentially lethal vibrations in the chosen target. The target must save once each round on your turn, and the effects grow stronger for each saving throw the creature fails.",
+    "summary": "You speak a terrible word of power, setting up potentially lethal vibrations in the chosen target. The target must make a Fortitude saving throw once each round, and the effect grow stronger for each saving throw the creature fails.\n On the first round, the target takes 5d6 points of sonic damage and is staggered, for 1 round. A successful save halves the damage and negates the staggered effect. \nOn the second round, the target takes 5d6 points of damage and is stunned for 1 round. A successful save halves the damage and negates the stunning effect.\n On the third round, the target takes 10d6 points of damage and is stunned for 1d4+1 rounds. A successful save halves the damage and negates the stunning effect. \nThe resonating word has no power after the third round, even if the spell's duration is increased.",
     "description": "",
     "saves": [
       "Fortitude"
     ],
     "groups": [
-      "utility"
+      "damage",
+      "control"
     ],
-    "conditions": [],
+    "conditions": [
+      "Staggered",
+      "Stunned"
+    ],
     "modifiers": [],
     "bonusStats": [],
     "penaltyStats": [],
     "bonusTypes": [],
-    "damageTypes": [],
-    "damageAmount": null,
+    "damageTypes": [
+      "Sonic"
+    ],
+    "damageAmount": "5d6 + 5d6 + 10d6",
     "healAmount": null,
     "healEffects": [],
     "tempHp": null,
@@ -30253,11 +30145,7 @@
     "groups": [
       "heal"
     ],
-    "conditions": [
-      "Fatigued",
-      "Exhausted",
-      "Ability damage"
-    ],
+    "conditions": [],
     "modifiers": [],
     "bonusStats": [],
     "penaltyStats": [],
@@ -30312,10 +30200,7 @@
     "groups": [
       "heal"
     ],
-    "conditions": [
-      "Fatigued",
-      "Ability damage"
-    ],
+    "conditions": [],
     "modifiers": [],
     "bonusStats": [],
     "penaltyStats": [],
@@ -30400,9 +30285,7 @@
     "groups": [
       "heal"
     ],
-    "conditions": [
-      "Ability damage"
-    ],
+    "conditions": [],
     "modifiers": [],
     "bonusStats": [],
     "penaltyStats": [],
@@ -30460,8 +30343,10 @@
     "bonusTypes": [],
     "damageTypes": [],
     "damageAmount": null,
-    "healAmount": null,
-    "healEffects": [],
+    "healAmount": "All HP",
+    "healEffects": [
+      "Heal HP"
+    ],
     "tempHp": null,
     "summonAmount": null,
     "summoned": null,
@@ -30506,9 +30391,7 @@
     "groups": [
       "heal"
     ],
-    "conditions": [
-      "Death"
-    ],
+    "conditions": [],
     "modifiers": [],
     "bonusStats": [],
     "penaltyStats": [],
@@ -30557,9 +30440,12 @@
       "Will"
     ],
     "groups": [
-      "damage"
+      "damage",
+      "control"
     ],
-    "conditions": [],
+    "conditions": [
+      "Confused"
+    ],
     "modifiers": [],
     "bonusStats": [],
     "penaltyStats": [],
@@ -30567,7 +30453,7 @@
     "damageTypes": [
       "Sonic"
     ],
-    "damageAmount": "4d6",
+    "damageAmount": "4d6 +1/CL",
     "healAmount": null,
     "healEffects": [],
     "tempHp": null,
@@ -30636,23 +30522,13 @@
       "control"
     ],
     "conditions": [
-      "Prone"
+      "Prone",
+      "Trapped"
     ],
-    "modifiers": [
-      {
-        "stat": "Reflex",
-        "type": "untyped",
-        "value": "+2",
-        "sign": 1
-      }
-    ],
-    "bonusStats": [
-      "Reflex"
-    ],
+    "modifiers": [],
+    "bonusStats": [],
     "penaltyStats": [],
-    "bonusTypes": [
-      "Untyped"
-    ],
+    "bonusTypes": [],
     "damageTypes": [
       "Untyped"
     ],
@@ -30870,7 +30746,10 @@
     ],
     "mythic": [],
     "descriptors": [
-      "Mind-Affecting"
+      "Emotion",
+      "Fear",
+      "Mind-Affecting",
+      "Negative Emotion"
     ],
     "area": "All enemies within a 30-foot burst, centered on a target creature within medium range",
     "areaKind": "Area 30 ft",
@@ -31089,7 +30968,9 @@
     "conditions": [],
     "modifiers": [],
     "bonusStats": [
-      "Immunity"
+      "Immunity",
+      "AC",
+      "Reflex"
     ],
     "penaltyStats": [],
     "bonusTypes": [],
@@ -31212,7 +31093,9 @@
     "damageTypes": [],
     "damageAmount": null,
     "healAmount": null,
-    "healEffects": [],
+    "healEffects": [
+      "Restore ability uses"
+    ],
     "tempHp": null,
     "summonAmount": null,
     "summoned": null,
@@ -31288,9 +31171,7 @@
     ],
     "conditions": [],
     "modifiers": [],
-    "bonusStats": [
-      "Invisibility"
-    ],
+    "bonusStats": [],
     "penaltyStats": [],
     "bonusTypes": [],
     "damageTypes": [],
@@ -31364,9 +31245,7 @@
     ],
     "conditions": [],
     "modifiers": [],
-    "bonusStats": [
-      "Invisibility"
-    ],
+    "bonusStats": [],
     "penaltyStats": [],
     "bonusTypes": [],
     "damageTypes": [],
@@ -31575,13 +31454,13 @@
     "duration": [
       "Instantaneous"
     ],
-    "save": null,
+    "save": "Will partial",
     "spellResistance": "No",
     "castingTime": "Standard action",
     "summary": "This spell functions like shadow conjuration, except that it mimics conjuration spells of 8th level or lower. The illusory conjurations created deal four-fifths (80%) damage to nonbelievers, and nondamaging effects are 80% likely to work against nonbelievers.",
     "description": "",
     "saves": [
-      "None"
+      "Will"
     ],
     "groups": [
       "damage"
@@ -31654,17 +31533,8 @@
       "damage"
     ],
     "conditions": [],
-    "modifiers": [
-      {
-        "stat": "AC",
-        "type": null,
-        "value": null,
-        "sign": 1
-      }
-    ],
-    "bonusStats": [
-      "AC"
-    ],
+    "modifiers": [],
+    "bonusStats": [],
     "penaltyStats": [],
     "bonusTypes": [],
     "damageTypes": [
@@ -31710,13 +31580,13 @@
     "duration": [
       "Instantaneous"
     ],
-    "save": null,
+    "save": "Will partial",
     "spellResistance": "No",
     "castingTime": "Standard action",
     "summary": "This spell functions like shadow conjuration, except that it duplicates any sorcerer or wizard conjuration (summoning) or conjuration (creation) spell of 6th level or lower. The illusory conjurations created deal three-fifths (60%) damage to nonbelievers, and non-damaging effects are 60% likely to work against nonbelievers.",
     "description": "",
     "saves": [
-      "None"
+      "Will"
     ],
     "groups": [
       "damage"
@@ -32679,9 +32549,19 @@
       "Slowed"
     ],
     "modifiers": [],
-    "bonusStats": [],
+    "bonusStats": [
+      "Attack",
+      "AC",
+      "Speed",
+      "Reflex",
+      "Extra attack"
+    ],
     "penaltyStats": [],
-    "bonusTypes": [],
+    "bonusTypes": [
+      "Dodge",
+      "Enhancement",
+      "Untyped"
+    ],
     "damageTypes": [],
     "damageAmount": null,
     "healAmount": null,
@@ -33394,17 +33274,14 @@
     "groups": [
       "heal"
     ],
-    "conditions": [
-      "Difficult terrain",
-      "Ability damage"
-    ],
+    "conditions": [],
     "modifiers": [],
     "bonusStats": [],
     "penaltyStats": [],
     "bonusTypes": [],
     "damageTypes": [],
     "damageAmount": null,
-    "healAmount": null,
+    "healAmount": "1",
     "healEffects": [
       "Heal HP",
       "Restore abilities"
@@ -33734,12 +33611,18 @@
       "Reflex"
     ],
     "groups": [
-      "damage"
+      "damage",
+      "control",
+      "debuff"
     ],
-    "conditions": [],
+    "conditions": [
+      "Slowed"
+    ],
     "modifiers": [],
     "bonusStats": [],
-    "penaltyStats": [],
+    "penaltyStats": [
+      "Speed"
+    ],
     "bonusTypes": [],
     "damageTypes": [
       "Piercing"
@@ -33793,9 +33676,12 @@
       "Reflex"
     ],
     "groups": [
-      "damage"
+      "damage",
+      "control"
     ],
-    "conditions": [],
+    "conditions": [
+      "Trapped"
+    ],
     "modifiers": [],
     "bonusStats": [],
     "penaltyStats": [],
@@ -33933,7 +33819,9 @@
     "damageTypes": [],
     "damageAmount": null,
     "healAmount": null,
-    "healEffects": [],
+    "healEffects": [
+      "Stabilize"
+    ],
     "tempHp": null,
     "summonAmount": null,
     "summoned": null,
@@ -33957,8 +33845,8 @@
       }
     ],
     "descriptors": [],
-    "area": "Personal",
-    "areaKind": "Self",
+    "area": "All creatures within a 20-foot burst, centered on the caster",
+    "areaKind": "Area 20 ft",
     "targetIcon": "target_center_personal",
     "duration": [
       "1 round/level"
@@ -33977,8 +33865,7 @@
     "conditions": [],
     "modifiers": [],
     "bonusStats": [
-      "Concealment",
-      "Invisibility"
+      "Concealment"
     ],
     "penaltyStats": [],
     "bonusTypes": [],
@@ -33989,7 +33876,7 @@
     "tempHp": null,
     "summonAmount": null,
     "summoned": null,
-    "targetsAllies": false
+    "targetsAllies": true
   },
   {
     "id": "stinking-cloud",
@@ -34264,9 +34151,7 @@
     "groups": [
       "heal"
     ],
-    "conditions": [
-      "Petrified"
-    ],
+    "conditions": [],
     "modifiers": [],
     "bonusStats": [],
     "penaltyStats": [],
@@ -34274,7 +34159,9 @@
     "damageTypes": [],
     "damageAmount": null,
     "healAmount": null,
-    "healEffects": [],
+    "healEffects": [
+      "Remove petrification"
+    ],
     "tempHp": null,
     "summonAmount": null,
     "summoned": null,
@@ -34755,8 +34642,8 @@
       }
     ],
     "descriptors": [],
-    "area": "Personal",
-    "areaKind": "Self",
+    "area": "All enemies within a 15-foot cone",
+    "areaKind": "Cone 15 ft",
     "targetIcon": "target_center_personal",
     "duration": [
       "1d3 rounds"
@@ -37111,7 +36998,9 @@
     ],
     "conditions": [],
     "modifiers": [],
-    "bonusStats": [],
+    "bonusStats": [
+      "Damage"
+    ],
     "penaltyStats": [],
     "bonusTypes": [],
     "damageTypes": [],
@@ -37289,6 +37178,7 @@
     "penaltyStats": [],
     "bonusTypes": [],
     "damageTypes": [
+      "Fire",
       "Holy"
     ],
     "damageAmount": "2d6 +1/CL",
@@ -37428,10 +37318,7 @@
         "sign": -1
       }
     ],
-    "bonusStats": [
-      "Damage reduction",
-      "Energy resistance"
-    ],
+    "bonusStats": [],
     "penaltyStats": [
       "Spell resistance",
       "Saves"
@@ -37618,7 +37505,9 @@
     ],
     "conditions": [],
     "modifiers": [],
-    "bonusStats": [],
+    "bonusStats": [
+      "Damage"
+    ],
     "penaltyStats": [],
     "bonusTypes": [],
     "damageTypes": [],
@@ -37663,7 +37552,8 @@
       "Fortitude"
     ],
     "groups": [
-      "damage"
+      "damage",
+      "control"
     ],
     "conditions": [
       "Prone"
@@ -37830,11 +37720,11 @@
     "groups": [
       "buff"
     ],
-    "conditions": [
-      "Grappled"
-    ],
+    "conditions": [],
     "modifiers": [],
-    "bonusStats": [],
+    "bonusStats": [
+      "Damage"
+    ],
     "penaltyStats": [],
     "bonusTypes": [],
     "damageTypes": [],
@@ -38242,11 +38132,10 @@
     ],
     "groups": [
       "damage",
-      "control",
       "debuff"
     ],
     "conditions": [
-      "Death"
+      "Ability damage"
     ],
     "modifiers": [
       {
@@ -38464,7 +38353,7 @@
       "None"
     ],
     "groups": [
-      "buff"
+      "heal"
     ],
     "conditions": [],
     "modifiers": [],
@@ -38474,7 +38363,9 @@
     "damageTypes": [],
     "damageAmount": null,
     "healAmount": null,
-    "healEffects": [],
+    "healEffects": [
+      "Remove petrification"
+    ],
     "tempHp": null,
     "summonAmount": null,
     "summoned": null,
@@ -38877,7 +38768,8 @@
     "penaltyStats": [],
     "bonusTypes": [],
     "damageTypes": [
-      "Cold"
+      "Cold",
+      "Negative energy"
     ],
     "damageAmount": "1d6/CL (max 20d6)",
     "healAmount": null,
@@ -38905,8 +38797,8 @@
       }
     ],
     "descriptors": [],
-    "area": "All creatures within a 60-foot burst, centered on the caster",
-    "areaKind": "Area 60 ft",
+    "area": "All allies within a 10-foot burst, centered on the caster",
+    "areaKind": "Area 10 ft",
     "targetIcon": "target_center_personal_aoe_all",
     "duration": [
       "1 minute/level"
@@ -38920,7 +38812,7 @@
       "None"
     ],
     "groups": [
-      "utility"
+      "buff"
     ],
     "conditions": [],
     "modifiers": [
@@ -38947,7 +38839,7 @@
     "tempHp": null,
     "summonAmount": null,
     "summoned": null,
-    "targetsAllies": true
+    "targetsAllies": false
   },
   {
     "id": "unbreakable-heart",
@@ -39167,7 +39059,7 @@
     "damageTypes": [
       "Untyped"
     ],
-    "damageAmount": null,
+    "damageAmount": "100",
     "healAmount": null,
     "healEffects": [],
     "tempHp": null,
@@ -39363,7 +39255,9 @@
     ],
     "conditions": [],
     "modifiers": [],
-    "bonusStats": [],
+    "bonusStats": [
+      "Damage"
+    ],
     "penaltyStats": [],
     "bonusTypes": [],
     "damageTypes": [],
@@ -39780,7 +39674,7 @@
       "Bludgeoning",
       "Cold"
     ],
-    "damageAmount": "1d6",
+    "damageAmount": "1d6 + 3d6 +1/2 CL (max +10)",
     "healAmount": null,
     "healEffects": [],
     "tempHp": null,
@@ -39849,9 +39743,7 @@
       "Entangled"
     ],
     "modifiers": [],
-    "bonusStats": [
-      "Damage reduction"
-    ],
+    "bonusStats": [],
     "penaltyStats": [],
     "bonusTypes": [],
     "damageTypes": [
@@ -40067,7 +39959,7 @@
       "Bludgeoning",
       "Fire"
     ],
-    "damageAmount": "3d6",
+    "damageAmount": "3d6 + 2d6",
     "healAmount": null,
     "healEffects": [],
     "tempHp": null,
@@ -40192,9 +40084,7 @@
     "groups": [
       "utility"
     ],
-    "conditions": [
-      "Prone"
-    ],
+    "conditions": [],
     "modifiers": [],
     "bonusStats": [],
     "penaltyStats": [],
@@ -40685,8 +40575,8 @@
       }
     ],
     "descriptors": [],
-    "area": "One creature within medium range",
-    "areaKind": "Single target",
+    "area": "All enemies within a 30-foot cone",
+    "areaKind": "Cone 30 ft",
     "targetIcon": "target_center_any",
     "duration": [
       "1d6 rounds"
@@ -40756,7 +40646,8 @@
       "Fortitude"
     ],
     "groups": [
-      "buff"
+      "damage",
+      "control"
     ],
     "conditions": [
       "Prone"
@@ -40765,8 +40656,10 @@
     "bonusStats": [],
     "penaltyStats": [],
     "bonusTypes": [],
-    "damageTypes": [],
-    "damageAmount": null,
+    "damageTypes": [
+      "Bludgeoning"
+    ],
+    "damageAmount": "1d10/4 CL",
     "healAmount": null,
     "healEffects": [],
     "tempHp": null,
@@ -41148,8 +41041,8 @@
       }
     ],
     "descriptors": [],
-    "area": "Personal",
-    "areaKind": "Self",
+    "area": "All creatures within a 30-foot cone",
+    "areaKind": "Cone 30 ft",
     "targetIcon": "target_center_personal",
     "duration": [
       "1 round/level"
@@ -41163,21 +41056,26 @@
       "Will"
     ],
     "groups": [
-      "buff"
+      "damage",
+      "debuff"
     ],
-    "conditions": [],
+    "conditions": [
+      "Intoxicated"
+    ],
     "modifiers": [],
     "bonusStats": [],
     "penaltyStats": [],
     "bonusTypes": [],
-    "damageTypes": [],
-    "damageAmount": null,
+    "damageTypes": [
+      "Slashing"
+    ],
+    "damageAmount": "1d10/2 CL",
     "healAmount": null,
     "healEffects": [],
     "tempHp": null,
     "summonAmount": null,
     "summoned": null,
-    "targetsAllies": false
+    "targetsAllies": true
   },
   {
     "id": "winds-of-vengeance",
@@ -41267,7 +41165,7 @@
       "Chaos",
       "Sonic"
     ],
-    "area": "All enemies within a 40-foot burst, centered on the caster",
+    "area": "All creatures within a 40-foot burst, centered on the caster",
     "areaKind": "Area 40 ft",
     "targetIcon": "target_center_personal_aoe_enemy",
     "duration": [
@@ -41299,7 +41197,7 @@
     "tempHp": null,
     "summonAmount": null,
     "summoned": null,
-    "targetsAllies": false
+    "targetsAllies": true
   },
   {
     "id": "wracking-ray",
@@ -41463,21 +41361,10 @@
       "utility"
     ],
     "conditions": [],
-    "modifiers": [
-      {
-        "stat": "Caster level",
-        "type": "untyped",
-        "value": "+10",
-        "sign": 1
-      }
-    ],
-    "bonusStats": [
-      "Caster level"
-    ],
+    "modifiers": [],
+    "bonusStats": [],
     "penaltyStats": [],
-    "bonusTypes": [
-      "Untyped"
-    ],
+    "bonusTypes": [],
     "damageTypes": [],
     "damageAmount": null,
     "healAmount": null,

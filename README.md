@@ -57,6 +57,9 @@ states as a bonus or penalty: "a +4 enhancement bonus to Strength, adding the us
 attack rolls" gives Strength (enhancement +4), not attack or damage. Nothing is derived from
 conditions either: a spell that makes a target shaken lists "Shaken" as a condition, not its penalties.
 
+Values that do not fit a spell's groups are cleared: only control, debuff and damage spells list conditions, and only
+buffs list raised stats. An override that sets the field is always kept.
+
 When a rule gets a spell wrong, correct it in `scripts/data/overrides.json`, keyed by spell id:
 
 ```json
@@ -66,9 +69,9 @@ When a rule gets a spell wrong, correct it in `scripts/data/overrides.json`, key
 }
 ```
 
-`+groups` and `-groups` add or remove groups; any other key replaces that field. `target`, `duration`, `save`,
-`spellResistance` and `castingTime` are written as on the wiki (`"duration": "1 round/level or 1 round"`) and
-normalised like the scraped values. `"source": "fandom"` takes a spell entirely from the Fandom wiki, for the few
+`+` and `-` before a list field (`+groups`, `-conditions`) add or remove values; any other key replaces that field.
+`target`, `duration`, `save`, `spellResistance`, `castingTime` and `descriptors` are written as on the wiki
+(`"duration": "1 round/level or 1 round"`) and normalised like the scraped values. `"source": "fandom"` takes a spell entirely from the Fandom wiki, for the few
 whose Fextralife page describes something else (Sunbeam, Spiked Pit…).
 
 `"disabled": true` keeps a spell in `spells.json` but hides it from every page and count. Every spell in

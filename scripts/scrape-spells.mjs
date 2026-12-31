@@ -204,9 +204,12 @@ async function main() {
       // "source": "fandom" marks spells whose Fextralife page describes something else
       const p = OVERRIDES[id]?.source === 'fandom' && alt ? null : s.page
       const info = p?.info ?? {}
-      // First source with a value the normaliser understands: manual override, page body, infobox, Fandom.
+      // A manual override wins, even when it says "None". Otherwise the first source with a value
+      // the normaliser understands: page body, infobox, Fandom.
       const field = (key, normalize) => {
-        for (const raw of [OVERRIDES[id]?.[key], p?.listed[key], info[key], alt?.[key]]) {
+        const override = OVERRIDES[id]?.[key]
+        if (override !== undefined) return normalize(override)
+        for (const raw of [p?.listed[key], info[key], alt?.[key]]) {
           const v = raw ? normalize(raw) : null
           if (v && (!Array.isArray(v) || v.length)) return v
         }

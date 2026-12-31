@@ -280,16 +280,49 @@ export function classify(spell) {
     summoned,
     targetsAllies,
   }
-  // Manual corrections: "+groups"/"-groups" add or remove groups, any other key replaces the value.
-  // (target, duration, save, spellResistance and castingTime are read by the scraper instead,
-  // which normalises them like the wiki's own values.)
-  const o = OVERRIDES[spell.id]
-  if (!o) return result
-  const { '+groups': add = [], '-groups': remove = [], ...rest } = o
-  for (const key of ['source', 'target', 'duration', 'save', 'spellResistance', 'castingTime']) delete rest[key]
-  const merged = { ...result, ...rest }
-  merged.groups = [...new Set([...merged.groups, ...add])].filter((g) => !remove.includes(g))
-  if (merged.groups.length > 1) merged.groups = merged.groups.filter((g) => g !== 'utility')
-  if (!merged.groups.length) merged.groups = ['utility']
-  return merged
+  return tidy(applyOverrides(result, OVERRIDES[spell.id] ?? {}), OVERRIDES[spell.id] ?? {})
+}
+
+// Read by the scraper instead, which normalises them like the wiki's own values.
+const SCRAPER_KEYS = ['source', 'target', 'duration', 'save', 'spellResistance', 'castingTime', 'descriptors']
+
+/** Manual corrections: "+key"/"-key" add to or remove from a list, any other key replaces the value. */
+function applyOverrides(result, overrides) {
+  const out = { ...result }
+  for (const [key, value] of Object.entries(overrides)) {
+    if (SCRAPER_KEYS.includes(key)) continue
+    const list = key.slice(1)
+    if (key[0] === '+') out[list] = [...new Set([...out[list], ...value])]
+    else if (key[0] === '-') out[list] = out[list].filter((v) => !value.includes(v))
+    else out[key] = value
+  }
+  if (out.groups.length > 1) out.groups = out.groups.filter((g) => g !== 'utility')
+  if (!out.groups.length) out.groups = ['utility']
+  return out
+}
+
+/**
+ * Clears the values that make no sense for the spell's final groups, unless an override states
+ * them: a cure names the conditions it removes, an attack spell the resistances it ignores.
+ */
+function tidy(spell, overrides) {
+  const out = { ...spell }
+  const isIn = (...groups) => groups.some((g) => out.groups.includes(g))
+  const clear = (key, empty) => {
+    if (!(key in overrides) && !(`+${key}` in overrides)) out[key] = empty
+  }
+  if (!isIn('control', 'debuff', 'damage')) clear('conditions', [])
+  if (!isIn('buff')) clear('bonusStats', [])
+  if (!isIn('buff', 'debuff', 'control', 'damage')) clear('penaltyStats', [])
+  if (!isIn('heal')) {
+    clear('healEffects', [])
+    clear('healAmount', null)
+  }
+  if (!isIn('damage')) {
+    clear('damageTypes', [])
+    clear('damageAmount', null)
+  }
+  if (!out.bonusStats.length) clear('bonusTypes', [])
+  out.modifiers = out.modifiers.filter((m) => (m.sign > 0 ? out.bonusStats : out.penaltyStats).includes(m.stat))
+  return out
 }

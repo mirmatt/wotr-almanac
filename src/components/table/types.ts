@@ -54,6 +54,9 @@ textFilter.autoRemove = (v: string | undefined) => !v
  */
 export function estimateAmount(amount: string | null | undefined, casterLevel = 10): number | undefined {
   if (!amount) return undefined
+  // "8d6 + 24d6": separate rolls (spaces on both sides, unlike the bonus in "1d8 +1/CL")
+  const rolls = amount.split(' + ')
+  if (rolls.length > 1) return rolls.reduce((sum, r) => sum + (estimateAmount(r, casterLevel) ?? 0), 0)
   const a = amount.replace(/\s+/g, ' ')
   const dice = a.match(/^(\d+)d(\d+)([+-]\d+)?/)
   const flat = a.match(/^(\d+)/)
