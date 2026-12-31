@@ -165,7 +165,7 @@ const common = {
     header: 'Spell resistance',
     size: 150,
     sortUndefined: 'last',
-    meta: { filter: 'multi', options: ['Yes', 'No', 'Varies'], help: "Whether the target's spell resistance can stop the spell" },
+    meta: { filter: 'multi', options: ['Yes', 'No'], help: "Whether the target's spell resistance can stop the spell" },
     cell: (c) => c.getValue() ?? <Muted />,
   }),
   groups: col.accessor((s) => s.groups.map(groupLabel), {

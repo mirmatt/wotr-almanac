@@ -102,7 +102,8 @@ export const savesEachRound = (duration) => /save each round/i.test(duration ?? 
 /** Whether the target's spell resistance applies. */
 export function normalizeSpellResistance(raw) {
   const s = (raw ?? '').toLowerCase()
-  if (/not affected\s*\/\s*affected/.test(s)) return 'Varies'
+  // "Not affected / Affected" is the page template, never filled in
+  if (/not affected\s*\/\s*affected/.test(s)) return null
   if (/not affected/.test(s)) return 'No'
   return /affected/.test(s) ? 'Yes' : null
 }

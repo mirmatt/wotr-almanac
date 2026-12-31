@@ -38,7 +38,7 @@ export interface Spell {
   duration: string[]
   save: string | null
   saves: string[]
-  /** Whether the target's spell resistance applies: Yes, No or Varies. */
+  /** Whether the target's spell resistance applies: Yes or No. */
   spellResistance: string | null
   castingTime: string | null
   summary: string
