@@ -1,0 +1,110 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource/cinzel/600.css';
+@import '@fontsource/cinzel/700.css';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Cinzel', 'Palatino Linotype', Georgia, serif;
+
+  /* surfaces, darkest to lightest */
+  --color-ink-950: #0b0a09;
+  --color-ink-900: #121110;
+  --color-ink-850: #171513;
+  --color-ink-800: #1d1a17;
+  --color-ink-750: #24201c;
+  --color-ink-700: #2c2722;
+  --color-ink-600: #3b342d;
+  --color-ink-500: #4d453c;
+
+  /* text */
+  --color-parchment-50: #f7f1e6;
+  --color-parchment-100: #ece4d4;
+  --color-parchment-200: #ddd2bd;
+  --color-parchment-300: #c4b8a1;
+  --color-parchment-400: #a3977f;
+  --color-parchment-500: #827763;
+  --color-parchment-600: #655c4c;
+
+  /* accent */
+  --color-gold-200: #f5dfa8;
+  --color-gold-300: #ecc977;
+  --color-gold-400: #deb057;
+  --color-gold-500: #c6953a;
+  --color-gold-600: #9c742b;
+  --color-gold-700: #6e5220;
+  --color-gold-900: #2a1f0d;
+}
+
+/* Light theme: the same scales with their lightness reversed, so components need no variants.
+   ink = surfaces, parchment = text, gold = accent; the rest are the badge and dot tints. */
+[data-theme='light'] {
+  --color-ink-950: #f5efe3;
+  --color-ink-900: #fffdf8;
+  --color-ink-850: #fffefb;
+  --color-ink-800: #f1e9da;
+  --color-ink-750: #ebe2d1;
+  --color-ink-700: #e0d5c0;
+  --color-ink-600: #cdbfa6;
+  --color-ink-500: #b3a488;
+
+  --color-parchment-50: #1d1710;
+  --color-parchment-100: #2b241a;
+  --color-parchment-200: #3b3226;
+  --color-parchment-300: #51463a;
+  --color-parchment-400: #655948;
+  --color-parchment-500: #726550;
+  --color-parchment-600: #7d705a;
+
+  --color-gold-200: #6a4a10;
+  --color-gold-300: #7a5512;
+  --color-gold-400: #875f16;
+  --color-gold-500: #946919;
+  --color-gold-600: #bd9143;
+  --color-gold-700: #d3b677;
+  --color-gold-900: #f6e9ca;
+
+  --color-red-100: #7f1d1d;
+  --color-red-200: #991b1b;
+  --color-emerald-100: #064e3b;
+  --color-emerald-200: #065f46;
+  --color-orange-200: #9a3412;
+  --color-sky-200: #075985;
+  --color-sky-400: #0284c7;
+  --color-violet-200: #5b21b6;
+  --color-violet-300: #6d28d9;
+  --color-violet-400: #7c3aed;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  :root[data-theme='light'] {
+    color-scheme: light;
+  }
+  body {
+    @apply bg-ink-950 font-sans text-[14px] text-parchment-200 antialiased;
+  }
+  ::selection {
+    @apply bg-gold-600/50 text-parchment-50;
+  }
+  * {
+    scrollbar-color: var(--color-ink-600) transparent;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex h-9 items-center gap-2 rounded-lg border border-ink-600 bg-ink-800 px-3 text-[13px] font-medium text-parchment-200 transition-colors hover:border-gold-600 hover:bg-ink-750 hover:text-gold-200;
+  }
+  .btn-ghost {
+    @apply inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-[13px] font-medium text-gold-300 transition-colors hover:bg-gold-500/10;
+  }
+  .field {
+    @apply h-7 w-full min-w-0 rounded-md border border-ink-600 bg-ink-950/60 px-2 text-xs text-parchment-100 placeholder:text-parchment-600 transition-colors hover:border-ink-500 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 focus:outline-none;
+  }
+  .level-pip {
+    @apply inline-flex h-6 min-w-6 items-center justify-center rounded-full border border-gold-700/70 bg-gold-900/60 px-1.5 text-[12px] font-semibold text-gold-300 tabular-nums;
+  }
+}
